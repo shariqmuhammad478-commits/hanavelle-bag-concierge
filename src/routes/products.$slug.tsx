@@ -71,7 +71,7 @@ function ProductPage() {
   const related = products.filter((x) => x.id !== p.id && x.type === p.type).concat(products.filter((x) => x.id !== p.id && x.type !== p.type)).slice(0, 4);
   const complete = products.filter((x) => x.id !== p.id && x.type !== p.type && (x.type === "Clutch" || x.type === "Mini" || x.type === "Tote")).slice(0, 4);
   const d = new Date(); const from = new Date(d.getTime() + 2 * 864e5); const to = new Date(d.getTime() + 4 * 864e5);
-  const fmt = (x: Date) => x.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const fmt = (x: Date) => `${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][x.getDay()]} ${x.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getMonth()]}`;
   const breakdown = [5, 4, 3, 2, 1].map((s) => ({ s, pct: s === 5 ? 82 : s === 4 ? 14 : s === 3 ? 4 : 0 }));
 
   return (
