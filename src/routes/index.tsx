@@ -189,9 +189,9 @@ function Index() {
           </div>
           <figure key={t} className="animate-fade-up md:col-span-8" aria-live="polite">
             <Stars rating={5} size={14} />
-            <blockquote className="display mt-6 text-3xl md:text-[44px] md:leading-[1.15]">“{testimonials[t].quote}”</blockquote>
+            <blockquote className="display mt-6 text-3xl md:text-[44px] md:leading-[1.15]">“{testimonials[t]!.quote}”</blockquote>
             <figcaption className="mt-8 flex flex-wrap items-center gap-4 text-[13px]">
-              <span>{testimonials[t].name}, {testimonials[t].city}</span>
+              <span>{testimonials[t]!.name}, {testimonials[t]!.city}</span>
               <span className="label-caps border border-foreground/30 px-2 py-1 text-[10px]">Verified Buyer</span>
             </figcaption>
           </figure>

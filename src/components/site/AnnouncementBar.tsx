@@ -27,7 +27,7 @@ export function AnnouncementBar() {
             <ChevronRight className="size-3.5" strokeWidth={1.25} />
           </button>
         </div>
-        <p key={i} aria-live="polite" className="animate-fade-up truncate text-center text-[11px] tracking-[0.14em] uppercase">
+        <p key={i} aria-live="polite" className="animate-fade-up text-center text-[10px] leading-tight tracking-[0.12em] uppercase sm:truncate sm:text-[11px] sm:tracking-[0.14em]">
           {messages[i]}
         </p>
         <button onClick={() => setHidden(true)} aria-label="Dismiss announcements" className="justify-self-end p-1.5 opacity-70 hover:opacity-100">

@@ -7,7 +7,7 @@ import { getCollection, products, bagTypes, materials } from "@/data/products";
 import { formatPKR } from "@/lib/format";
 
 export const Route = createFileRoute("/collections/$slug")({
-  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s.q === "string" ? s.q : undefined }),
+  validateSearch: (s: Record<string, unknown>): { q?: string } => (typeof s["q"] === "string" ? { q: s["q"] } : {}),
   loader: ({ params }) => {
     const c = getCollection(params.slug);
     if (!c) throw notFound();

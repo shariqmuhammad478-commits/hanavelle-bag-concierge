@@ -17,9 +17,9 @@ const pages: Record<string, Page> = {
     "Each finished piece is inspected before dispatch, and covered by our 12-month care promise on stitching and hardware." ] },
   contact: { title: "Contact", intro: "We are here to help, every day from 10am to 8pm.", body: [
     "WhatsApp: +92 340 8992313", "Email: care@hanavelle.com", "For order updates, please share your order number so we can assist you quickly." ] },
-  shipping: { title: "Shipping", intro: "Delivered across Pakistan.", body: [faq[0].answer, "Orders placed before 2pm on working days are dispatched the same day."] },
-  returns: { title: "Returns and Exchanges", intro: "A 7-day easy exchange.", body: [faq[1].answer, "Sale items and personalised pieces are final sale."] },
-  care: { title: "Care Guide", intro: "Small rituals, years of wear.", body: [faq[4].answer, "Leather: condition every three to four months. Suede: brush in one direction and avoid water. Saffiano: wipe with a soft, dry cloth."] },
+  shipping: { title: "Shipping", intro: "Delivered across Pakistan.", body: [faq[0]!.answer, "Orders placed before 2pm on working days are dispatched the same day."] },
+  returns: { title: "Returns and Exchanges", intro: "A 7-day easy exchange.", body: [faq[1]!.answer, "Sale items and personalised pieces are final sale."] },
+  care: { title: "Care Guide", intro: "Small rituals, years of wear.", body: [faq[4]!.answer, "Leather: condition every three to four months. Suede: brush in one direction and avoid water. Saffiano: wipe with a soft, dry cloth."] },
   dimensions: { title: "Size and Dimensions", intro: "Measurements for every piece.", body: ["Exact width, height, depth and strap drop are listed on each product page under Dimensions.", "Not sure which size suits you? Message our concierge on WhatsApp with what you carry daily and we will advise."] },
   faqs: { title: "Frequently Asked Questions", intro: "Everything you need to know.", body: faq.map((f) => `${f.label}: ${f.answer}`) },
   terms: { title: "Terms of Service", intro: "Last updated October 2026.", body: ["By placing an order with Hanavelle you agree to provide accurate delivery information. Prices are listed in Pakistani Rupees and include applicable taxes.", "We reserve the right to cancel orders that cannot be verified. Full terms are available on request."] },
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/pages/$slug")({
 
 function InfoPage() {
   const { slug } = Route.useParams();
-  const p = pages[slug];
+  const p = pages[slug]!;
   return (
     <div className="container-lux grid gap-12 py-16 md:grid-cols-12 md:py-24">
       <div className={p.image ? "md:col-span-6" : "md:col-span-8"}>
