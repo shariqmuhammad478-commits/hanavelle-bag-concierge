@@ -39,7 +39,7 @@ export function Header() {
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <nav className="flex h-full flex-col overflow-y-auto px-6 pb-8 pt-16" aria-label="Mobile">
                 {[["New Arrivals", "new-arrivals"], ["All Bags", "all"], ["Bestsellers", "bestsellers"]].map(([l, s]) => (
-                  <Link key={s} to="/collections/$slug" params={{ slug: s }} onClick={() => setMobile(false)}
+                  <Link key={s} to="/collections/$slug" params={{ slug: s! }} onClick={() => setMobile(false)}
                     className="display border-b py-4 text-2xl">{l}</Link>
                 ))}
                 <p className="label-caps mt-8 text-muted-foreground">Shop by Type</p>

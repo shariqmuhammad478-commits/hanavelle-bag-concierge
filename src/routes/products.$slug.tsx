@@ -53,17 +53,17 @@ function ProductPage() {
   const { add } = useCart();
   const navigate = useNavigate();
   const [img, setImg] = useState(0);
-  const [color, setColor] = useState(p.colors[0].name);
+  const [color, setColor] = useState(p.colors[0]!.name);
   const [qty, setQty] = useState(1);
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const [showBar, setShowBar] = useState(false);
   const ctaRef = useRef<HTMLDivElement>(null);
   const touch = useRef(0);
 
-  useEffect(() => { setImg(0); setColor(p.colors[0].name); setQty(1); }, [p]);
+  useEffect(() => { setImg(0); setColor(p.colors[0]!.name); setQty(1); }, [p]);
   useEffect(() => {
     const el = ctaRef.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting && e.boundingClientRect.top < 0));
+    const io = new IntersectionObserver(([e]) => e && setShowBar(!e.isIntersecting && e.boundingClientRect.top < 0));
     io.observe(el); return () => io.disconnect();
   }, [p]);
 
@@ -91,8 +91,8 @@ function ProductPage() {
             <div className="relative order-1 aspect-[4/5] cursor-zoom-in overflow-hidden bg-surface-alt md:order-2"
               onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }); }}
               onMouseLeave={() => setZoom(null)}
-              onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
-              onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - touch.current; if (Math.abs(dx) > 40) setImg((v) => (v + (dx < 0 ? 1 : -1) + p.images.length) % p.images.length); }}>
+              onTouchStart={(e) => (touch.current = e.touches[0]!.clientX)}
+              onTouchEnd={(e) => { const dx = e.changedTouches[0]!.clientX - touch.current; if (Math.abs(dx) > 40) setImg((v) => (v + (dx < 0 ? 1 : -1) + p.images.length) % p.images.length); }}>
               <img key={img} src={p.images[img]} alt={`${p.name} in ${color}, view ${img + 1}`} width={1024} height={1280}
                 className="animate-fade-up h-full w-full object-cover transition-transform duration-300 ease-out"
                 style={zoom ? { transform: "scale(1.8)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined} />
