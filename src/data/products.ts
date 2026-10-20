@@ -204,11 +204,11 @@ export const collections: Collection[] = [
   { slug: "bestsellers", title: "Bestsellers", intro: "The pieces our clients return for, again and again.", filter: (p) => p.badges.includes("Bestseller"), image: bag6 },
   ...bagTypes.map((t, i) => ({
     slug: t.slug, title: t.label, intro: `Our ${t.label.toLowerCase()} edit, considered in every proportion.`,
-    filter: (p: Product) => p.type === t.type, image: [bag2, bag3, bag6, bag5, bag4, bag1][i],
+    filter: (p: Product) => p.type === t.type, image: [bag2, bag3, bag6, bag5, bag4, bag1][i]!,
   })),
   ...materials.map((m, i) => ({
     slug: m.slug, title: m.label, intro: m.descriptor,
-    filter: (p: Product) => p.material === m.label, image: [bag1, bag8, bag4, bag5, bag7][i],
+    filter: (p: Product) => p.material === m.label, image: [bag1, bag8, bag4, bag5, bag7][i]!,
   })),
 ];
 

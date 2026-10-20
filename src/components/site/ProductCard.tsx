@@ -11,16 +11,16 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
     <article className="group">
       <div className="relative aspect-[4/5] overflow-hidden bg-surface-alt">
         <Link to="/products/$slug" params={{ slug: product.slug }} className="absolute inset-0" aria-label={product.name}>
-          <img src={product.images[0]} alt={`${product.name} in ${product.colors[0].name}`} width={1024} height={1280}
+          <img src={product.images[0]!} alt={`${product.name} in ${product.colors[0]!.name}`} width={1024} height={1280}
             loading={eager ? "eager" : "lazy"}
             className="absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-0" />
-          <img src={product.images[1]} alt="" aria-hidden width={1024} height={1280} loading="lazy"
+          <img src={product.images[1]!} alt="" aria-hidden width={1024} height={1280} loading="lazy"
             className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100" />
         </Link>
         {badge && (
           <span className="label-caps pointer-events-none absolute left-3 top-3 bg-surface px-2 py-1 text-[10px]">{badge}</span>
         )}
-        <button type="button" onClick={() => add(product.slug, product.colors[0].name)}
+        <button type="button" onClick={() => add(product.slug, product.colors[0]!.name)}
           aria-label={`Quick add ${product.name} to bag`}
           className="label-caps absolute inset-x-3 bottom-3 hidden translate-y-2 items-center justify-center gap-2 bg-surface py-3 text-[10px] opacity-0 transition-all duration-300 ease-out hover:bg-ink hover:text-ink-foreground focus-visible:translate-y-0 focus-visible:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 md:flex">
           <Plus className="size-3.5" strokeWidth={1.25} /> Quick Add

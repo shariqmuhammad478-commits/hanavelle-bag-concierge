@@ -37,10 +37,10 @@ function Checkout() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const er: Record<string, string> = {};
-    if (!f.name.trim()) er.name = "Please enter your full name.";
-    if (!/^\S+@\S+\.\S+$/.test(f.email)) er.email = "Please enter a valid email.";
-    if (!/^(\+92|0)3\d{9}$/.test(f.phone.replace(/[\s-]/g, ""))) er.phone = "Use a Pakistani mobile number, e.g. 0300 1234567.";
-    if (f.address.trim().length < 8) er.address = "Please enter your full street address.";
+    if (!f.name.trim()) er["name"] = "Please enter your full name.";
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) er["email"] = "Please enter a valid email.";
+    if (!/^(\+92|0)3\d{9}$/.test(f.phone.replace(/[\s-]/g, ""))) er["phone"] = "Use a Pakistani mobile number, e.g. 0300 1234567.";
+    if (f.address.trim().length < 8) er["address"] = "Please enter your full street address.";
     setErrors(er);
     if (Object.keys(er).length) return;
     const order = { id: `HNV-${Math.floor(100000 + Math.random() * 900000)}`, name: f.name, email: f.email, city: f.city, pay, total: subtotal + shipping, items: lines.map((l) => ({ name: l.product.name, color: l.color, qty: l.qty })), note };
@@ -73,11 +73,11 @@ function Checkout() {
             <div><label htmlFor="address" className="sr-only">Address</label><input id="address" placeholder="House, street, area" className={field} value={f.address} onChange={set("address")} {...a("address")} /><Err k="address" /></div>
             <div className="grid gap-4 sm:grid-cols-3">
               <div><label htmlFor="province" className="sr-only">Province</label>
-                <select id="province" className={field} value={f.province} onChange={(e) => setF({ ...f, province: e.target.value, city: provinces[e.target.value][0] })}>
+                <select id="province" className={field} value={f.province} onChange={(e) => setF({ ...f, province: e.target.value, city: provinces[e.target.value]![0]! })}>
                   {Object.keys(provinces).map((p) => <option key={p}>{p}</option>)}
                 </select></div>
               <div><label htmlFor="city" className="sr-only">City</label>
-                <select id="city" className={field} value={f.city} onChange={set("city")}>{provinces[f.province].map((c) => <option key={c}>{c}</option>)}</select></div>
+                <select id="city" className={field} value={f.city} onChange={set("city")}>{provinces[f.province]!.map((c) => <option key={c}>{c}</option>)}</select></div>
               <div><label htmlFor="postal" className="sr-only">Postal code (optional)</label><input id="postal" placeholder="Postal code (optional)" className={field} value={f.postal} onChange={set("postal")} /></div>
             </div>
           </fieldset>
