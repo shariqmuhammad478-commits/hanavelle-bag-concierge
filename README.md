@@ -2,6 +2,14 @@
 
 Hanavelle is a luxury women's handbag storefront for customers in Pakistan. It includes a browsable catalogue, product details, a cart and a guided checkout experience, presented in a quiet-luxury visual style.
 
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TanStack Start](https://img.shields.io/badge/TanStack%20Start-SSR-FF4154?logo=reactquery&logoColor=white)](https://tanstack.com/start)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Bun](https://img.shields.io/badge/Bun-runtime-000000?logo=bun&logoColor=white)](https://bun.sh/)
+[![MIT License](https://img.shields.io/badge/License-MIT-2E8B57.svg)](LICENSE)
+
 ## Features
 
 - Homepage, collection browsing and product detail pages
@@ -78,3 +86,7 @@ GitHub is the source-code repository; it does not by itself run this storefront.
 The current Vite/TanStack configuration uses Nitro's Cloudflare target by default, so Cloudflare Workers is the closest fit without changing the app's deployment setup. Vercel or another provider may also be used if its TanStack Start/Nitro deployment adapter is configured for this project. GitHub Pages is static hosting and is not the right direct target for this server-rendered app unless the app is deliberately converted to a static-only deployment.
 
 Alternatively, use Lovable's **Publish** action for a simpler managed publish flow. Publishing from Lovable is separate from GitHub source sync: GitHub keeps the code synchronized, while the hosting provider (or Lovable Publish) runs the app for visitors.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
