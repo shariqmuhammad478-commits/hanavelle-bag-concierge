@@ -1,29 +1,80 @@
-# Welcome to your Lovable project
+# Hanavelle
 
-This project was built with [Lovable](https://lovable.dev).
+Hanavelle is a luxury women's handbag storefront for customers in Pakistan. It includes a browsable catalogue, product details, a cart and a guided checkout experience, presented in a quiet-luxury visual style.
 
-## Build with Lovable
+## Features
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- Homepage, collection browsing and product detail pages
+- Product catalogue and FAQ content kept in central TypeScript data files
+- Shopping cart with quantities and browser-side persistence
+- Checkout and order confirmation screens
+- WhatsApp contact shortcut and Concierge chat interface
+- Mobile-friendly storefront styling
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Technology
 
-## Development
+- React 19 and TypeScript
+- TanStack Start and TanStack Router
+- Vite
+- Tailwind CSS 4
+- Vitest and Testing Library
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Project structure
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```text
+src/
+├── assets/       # App assets
+├── components/   # Shared UI and storefront elements
+│   └── site/     # Header, footer, product cards, cart drawer, Concierge
+├── context/      # Shared app state, including the cart
+├── data/         # Product, collection and FAQ content
+├── hooks/        # Reusable React hooks
+├── lib/          # Shared utilities
+├── routes/       # File-based pages and app shell
+└── test/         # Automated tests
 ```
 
-## Built with
+## Run locally
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+### Requirements
+
+- [Bun](https://bun.sh/) — the repository includes `bun.lock`
+- Git
+
+### Install and start
+
+```sh
+git clone <your-github-repository-url>
+cd <your-repository-folder>
+bun install
+bun run dev
+```
+
+Open the local address printed by the development server (the Lovable preview commonly uses `http://localhost:8080`). Replace the clone URL and folder name above with your repository's values.
+
+## Available commands
+
+```sh
+bun run dev       # Start the local development server
+bun run build     # Create a production build
+bun run preview   # Preview a production build locally
+bun run test      # Run the automated tests
+bun run lint      # Run ESLint
+```
+
+## Data and checkout notes
+
+Product and FAQ content is maintained in `src/data/`. The cart is saved in the visitor's browser; checkout orders are not currently stored in a server-side order system. Connect and test an order-management backend before using the checkout for real customer orders.
+
+## GitHub and deployment
+
+GitHub is the source-code repository; it does not by itself run this storefront. A typical professional workflow is:
+
+1. Connect the Lovable project to GitHub, or push this repository to GitHub.
+2. Connect the GitHub repository to a hosting provider that supports the app's TanStack Start and Nitro Cloudflare deployment target.
+3. Configure the provider to install dependencies with `bun install` and build with `bun run build`.
+4. Deploy a preview from a branch or pull request, test it, then promote the approved change to production.
+
+The current Vite/TanStack configuration uses Nitro's Cloudflare target by default, so Cloudflare Workers is the closest fit without changing the app's deployment setup. Vercel or another provider may also be used if its TanStack Start/Nitro deployment adapter is configured for this project. GitHub Pages is static hosting and is not the right direct target for this server-rendered app unless the app is deliberately converted to a static-only deployment.
+
+Alternatively, use Lovable's **Publish** action for a simpler managed publish flow. Publishing from Lovable is separate from GitHub source sync: GitHub keeps the code synchronized, while the hosting provider (or Lovable Publish) runs the app for visitors.
